@@ -1,0 +1,35 @@
+name: 改动备注检查
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: pr-note-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  note-check:
+    name: 改动备注检查
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 检查 PR 描述是否填写改动备注
+        id: check
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: python3 scripts/check_pr_note.py
+
+      - name: 未通过时在 PR 里留言提醒
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr comment "$PR_NUMBER" --body "⚠️ **PR 备注检查未通过**：请按模板补全「改动类型」（勾选一项）和「这次改了什么」（写清楚新增/修改了哪些功能，至少 20 个字）。补完后本检查会自动重新运行，通过后才能合并。"

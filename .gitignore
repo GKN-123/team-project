@@ -1,0 +1,49 @@
+# ---- 操作系统 ----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 编辑器 / IDE ----
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.iml
+
+# ---- Node.js ----
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+dist/
+.next/
+coverage/
+.env
+.env.local
+.env.*.local
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# ---- Java ----
+target/
+*.class
+*.jar
+
+# ---- C / C++ ----
+build/
+*.o
+*.obj
+*.exe
+*.out
+
+# ---- 其他 ----
+*.log
+*.tmp
